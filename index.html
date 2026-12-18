@@ -14,6 +14,7 @@
 html,body{height:100%}
 body{margin:0;overflow:hidden;font:13px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
 a{color:#0b4fc4}
+img{-webkit-user-drag:none;user-drag:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -455,12 +456,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('#logoff').onclick=()=>{Object.keys(W).forEach(k=>{W[k].el.remove();W[k].tb.remove();delete W[k]});closeMenu()};
 $('#shut').onclick=()=>{closeMenu();open('about')};
 
+// Stop the browser's built-in image dragging (ghost copies of the wallpaper and icons).
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,svg,a'))e.preventDefault()});
 // Brand icons: put linkedin.png / github.png next to index.html and they replace the drawn icons.
 ['linkedin','github'].forEach(k=>{const im=new Image();im.onload=()=>{IC[k]=`<img src="${k}.png" alt="">`;document.querySelectorAll(`[data-id="${k}"] svg`).forEach(x=>x.outerHTML=IC[k])};im.src=k+'.png'});
 // Wallpaper: put an image named wallpaper.jpg next to index.html and it replaces the drawn hills.
 const wp=new Image();
 wp.alt='';wp.id='wallimg';
-wp.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+wp.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';wp.draggable=false;
 wp.onload=()=>$('#wall').after(wp);
 wp.src='wallpaper.jpg';
 
