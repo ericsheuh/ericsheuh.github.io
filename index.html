@@ -210,7 +210,7 @@ const agentWin=(name,lede,how,live,repo,tags,note,ic)=>`
 <div>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
 <h3>How to use it</h3><ol class="steps">${how.map(s=>`<li>${s}</li>`).join('')}</ol>
 <div class="btns"><a class="xb go" href="${live}" target="_blank" rel="noopener">Launch app</a><a class="xb" href="${repo}" target="_blank" rel="noopener">View code on GitHub</a></div>
-<p class="note">${note}</p>`;
+<p class="note">If the app has gone to sleep, click the wake-up button and give it about a minute to load.<br>${note}</p>`;
 const TOP8=[
 {n:'Data Onboarding Agent',ic:'onboard',open:'onboard'},
 {n:'RFP Response Agent',ic:'rfp',open:'rfp'},
