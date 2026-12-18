@@ -153,6 +153,11 @@ a.ms-friend:hover .ms-av{outline:2px solid #ff6600}
 .rv-sk{line-height:1.6}
 .rv-dl{position:absolute;right:0;top:4px}
 @media(max-width:600px){.rv-dl{position:static;margin-bottom:8px}}
+
+.ico img{width:44px;height:44px;flex:none;object-fit:contain;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35))}
+.sm-item img{width:30px;height:30px;flex:none;object-fit:contain}
+.tb img,.bar img{width:16px;height:16px;flex:none;object-fit:contain}
+.wh>img{width:64px;height:64px;flex:none;object-fit:contain}
 .ms-hd{background:#336699;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px}
 .ms-site{color:#fff;font:700 20px Verdana,sans-serif;letter-spacing:-.5px}
 .ms-search{display:flex;gap:4px}
@@ -447,6 +452,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('#logoff').onclick=()=>{Object.keys(W).forEach(k=>{W[k].el.remove();W[k].tb.remove();delete W[k]});closeMenu()};
 $('#shut').onclick=()=>{closeMenu();open('about')};
 
+// Brand icons: put linkedin.png / github.png next to index.html and they replace the drawn icons.
+['linkedin','github'].forEach(k=>{const im=new Image();im.onload=()=>{IC[k]=`<img src="${k}.png" alt="">`;document.querySelectorAll(`[data-id="${k}"] svg`).forEach(x=>x.outerHTML=IC[k])};im.src=k+'.png'});
 // Wallpaper: put an image named wallpaper.jpg next to index.html and it replaces the drawn hills.
 const wp=new Image();
 wp.alt='';wp.id='wallimg';
