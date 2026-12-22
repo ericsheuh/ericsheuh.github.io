@@ -5,16 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eric Shia</title>
 <meta name="claude:search" content="A personal portfolio website styled as an early-2000s desktop computer screen. Visitors double-click desktop shortcut icons to open draggable pop-up windows for each project, a resume and an about page. It has a blue taskbar, a green start button, a start menu and a clock over a rolling green hills wallpaper. Retro operating system portfolio, desktop-style personal site.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--blue:#245edb;--blue2:#3a80f3;--green:#3c9a3c;--ink:#111;--panel:#ece9d8;--sel:#316ac5}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;overflow:hidden;font:13px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
 a{color:#0b4fc4}
-img{-webkit-user-drag:none;user-drag:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,31 +133,6 @@ a.ms-friend:hover .ms-av{outline:2px solid #ff6600}
 .fb input,.fb textarea{font:13px Tahoma,sans-serif;padding:5px 6px;border:1px solid #7f9db9;background:#fff;resize:vertical}
 .fb input:focus,.fb textarea:focus{outline:1px solid #316ac5}
 .fb-st{min-height:1.4em;margin:0!important;font-size:12px;color:#0a246a}
-
-.rv{font:13px/1.45 Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;max-width:720px;margin:0 auto;position:relative}
-.rv h1{font:700 30px/1.1 Arial,"Liberation Sans",sans-serif;color:#0f4c5c;margin:0 0 4px}
-.rv-c{color:#4a5a5e;font-size:12px;margin:0 0 6px!important}
-.rv-c a{color:#4a5a5e;text-decoration:none}
-.rv h2{font:700 14px Arial,sans-serif;color:#127c82;text-transform:uppercase;border-bottom:1.5px solid #127c82;padding-bottom:3px;margin:16px 0 8px}
-.rv p{max-width:none!important;margin:0 0 6px}
-.rv-j{margin:0 0 10px}
-.rv-r{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.rv-r b{font-size:14px}
-.rv-r span{font-size:13px}
-.rv-t i{font-weight:700;color:#127c82}
-.rv-t em{font-style:italic}
-.rv ul{margin:3px 0 0!important;padding-left:22px!important;max-width:none!important}
-.rv li{margin:1px 0!important}
-.rv a{color:#0b4fc4}
-.rv-r b a{color:#000;text-decoration:none}
-.rv-sk{line-height:1.6}
-.rv-dl{position:absolute;right:0;top:4px}
-@media(max-width:600px){.rv-dl{position:static;margin-bottom:8px}}
-
-.ico img{width:44px;height:44px;flex:none;object-fit:contain;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35))}
-.sm-item img{width:30px;height:30px;flex:none;object-fit:contain}
-.tb img,.bar img{width:16px;height:16px;flex:none;object-fit:contain}
-.wh>img{width:64px;height:64px;flex:none;object-fit:contain}
 .ms-hd{background:#336699;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px}
 .ms-site{color:#fff;font:700 20px Verdana,sans-serif;letter-spacing:-.5px}
 .ms-search{display:flex;gap:4px}
@@ -243,7 +214,7 @@ const agentWin=(name,lede,how,live,repo,tags,note,ic)=>`
 const TOP8=[
 {n:'Data Onboarding Agent',ic:'onboard',open:'onboard'},
 {n:'RFP Response Agent',ic:'rfp',open:'rfp'},
-{n:'MCP Server',ic:'mcp',open:'mcp'},
+{n:'SSP Diagnostic Agent',ic:'mcp',open:'mcp'},
 {n:'Claude',ini:'C',c:'#c96442'},
 {n:'Python',ini:'Py',c:'#3572a5'},
 {n:'Streamlit',ini:'St',c:'#e8434a'},
@@ -257,7 +228,7 @@ const APPS=[
 'Cuts data onboarding time by mapping fields that different CRMs and CDPs label differently onto one standard schema, then flagging problem fields so you can fix and verify the file before it goes in.',
 ['Upload a customer data file, or use the sample file.','Review how each column was matched to the target schema.','Fix flagged fields, such as phone numbers missing a country code.','Approve suggested custom fields and export the clean file.'],
 'https://data-on-boarding-agent.streamlit.app','https://github.com/ericsheuh/data-onboarding-agent',
-['Python','Streamlit','Claude API','Google Drive'],
+['Python','Streamlit','Claude API','Human-in-the-loop review'],
 'Sample data only. The live Claude features need a passcode: message me on LinkedIn and I will send one.','onboard')},
 {id:'rfp',label:'RFP Response Agent',w:620,h:540,html:agentWin('RFP Response Agent',
 'Drafts the first pass of a multi-tab RFP from a company knowledge base, then highlights unanswered and low-confidence questions so each tab owner knows exactly where their input is needed.',
@@ -265,30 +236,37 @@ const APPS=[
 'https://rfp-response-agent.streamlit.app','https://github.com/ericsheuh/rfp-response-agent',
 ['Python','Streamlit','Claude API','Google Sheets and Drive'],
 'Sample data: Agency A sends the RFP, Company X answers it. The live Claude features need a passcode: message me on LinkedIn.','rfp')},
-{id:'mcp',label:'MCP Server',w:420,h:260,html:`<div class="wh">${IC.mcp}<div><h2>Under construction</h2><p class="lede">My next project is an MCP server. Check back soon.</p></div></div><div class="btns"><button class="xb" data-close>OK</button></div>`},
-{id:'resume',label:'Resume',w:760,h:660,html:`
-<div class="rv">
-<div class="rv-dl"><a class="xb" href="resume.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-<h1>Eric Shia</h1>
-<p class="rv-c"><a href="mailto:ericgshia@gmail.com">ericgshia@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/ericshia/" target="_blank" rel="noopener">linkedin.com/in/ericshia/</a> &nbsp;|&nbsp; ericshia.com</p>
-<h2>Professional Summary</h2>
+{id:'mcp',label:'SSP Diagnostic Agent',w:620,h:560,html:agentWin('SSP Diagnostic Agent',
+'Answers the question every SSP supply team gets: why did this publisher\'s revenue drop? It checks ads.txt and sellers.json, compares each publisher with the market, and walks the bid funnel and change log, then names the cause, what it ruled out, and the fix.',
+['Scan the exchange overview and the publisher table for setup problems.','Pick a publisher in the chart to see the days it split from the market, and why.','Unlock the AI agent and click Troubleshoot Velocity Auto, or ask your own question.','Try the Real domain check on any real website.'],
+'https://ssp-diagnostic-agent.streamlit.app','https://github.com/ericsheuh/ssp-diagnostic-agent',
+['Python','MCP server','Claude API','Streamlit'],
+'Synthetic data for a fictional exchange; the Real domain check uses live websites. The live AI answers need a passcode: message me on LinkedIn.','mcp')},
+{id:'resume',label:'Resume',w:720,h:640,html:`
+<div class="rs">
+<h2>Eric Shia</h2>
+<p class="rs-links"><a href="https://www.linkedin.com/in/ericshia/" target="_blank" rel="noopener">linkedin.com/in/ericshia</a> | <a href="https://github.com/ericsheuh" target="_blank" rel="noopener">github.com/ericsheuh</a> | <a href="resume.pdf" target="_blank" rel="noopener">Download PDF</a></p>
+<h3>Professional summary</h3>
 <p>Ad tech professional with 10 years across SSP, DSP, and exchange platforms, including 4+ years in product. I started on the client side at Teads, onboarding and supporting enterprise advertisers, then moved into product at Amobee/Nexxen, where I owned reporting, self-serve tooling, workflow automation, and platform integrations from requirements through launch. Hands-on with SQL (Vertica, MySQL), REST APIs, Postman, and BI tools, and comfortable working directly with clients, commercial, ops, and engineering to gather feedback, turn it into clear requirements, and explain technical details in plain terms.</p>
-<h2>Professional Experience</h2>
-<div class="rv-j"><div class="rv-r"><b>Nexxen</b><span>New York, NY</span></div><div class="rv-r rv-t"><i>Associate Product Manager, SSP &amp; Exchange</i><em>July 2021 – Jan 2026</em></div><ul><li>Owned reporting, operational tooling, and workflow features on Nexxen's SSP and Exchange platforms, working with commercial, account management, and operations teams that support 100+ publisher and exchange partners. This work cut manual processing time by about 30% across billing, reporting, onboarding, and deal management.</li><li>Built Universal Media Lists, which let users create a media list once at the partner account level and apply it across deals instead of editing each deal by hand. Deals using it brought in $3M+ in media spend within 8 months of launch.</li><li>Led the integration of a third-party billing platform with the SSP, syncing account metadata and standardizing onboarding fields across all publishers. Billing validation went from a multi-day manual process to same day, with much less back and forth between Finance and Ops.</li><li>Rebuilt QPS monitoring for the SSP Operations team after sitting with them to see how they handled traffic spikes. Added visibility and caps at the publisher traffic source and region level, so Ops can find and cap the source of a spike without pulling in engineering.</li><li>Brought scheduled reporting into the platform, replacing a third-party tool that required manual setup by an internal team. Used reporting and API usage data to pick phase 1 report types, and moved all internal and external users onto the new feature.</li><li>Wrote PRDs, user stories, and acceptance criteria for 25+ reporting, automation, and self-serve features, cutting reporting turnaround time by 40%.</li><li>Planned quarterly and annual roadmaps based on customer impact, technical feasibility, and scale, and kept engineering, commercial, and ops aligned on what was shipping next.</li><li>Used Pendo, Hotjar, and customer feedback to find usability gaps and track feature adoption, which fed directly into prioritization.</li><li>Wrote go-to-market materials, release notes, and help center articles for commercial, account management, and ops teams for each launch.</li></ul></div>
-<div class="rv-j"><div class="rv-r"><b>Teads</b><span>New York, NY</span></div><div class="rv-r rv-t"><i>Global Strategy Manager, Enterprise Solutions</i><em>March 2019 – July 2021</em></div><ul><li>Owned the first major agency holding company relationship on the buying platform, including global account setup, onboarding and training their trading team, and weekly office hours.</li><li>Trained strategic enterprise accounts and built custom workflows with them to get them fully using the platform, contributing to $17M+ in platform spend.</li><li>Spotted gaps in campaign performance reporting and worked with product and engineering to build BI dashboards, saving about 4 hours a week of manual reporting across 60+ enterprise accounts.</li><li>Ran A/B tests on targeting, bidding, and pacing, and turned the results into optimization recommendations that improved client KPIs.</li><li>Wrote the DSP knowledge base and training materials, which sped up onboarding and cut down on repeat support questions.</li><li>Put together QBRs and performance analyses with sales, ops, and product to support renewals and upsell conversations.</li></ul></div>
-<div class="rv-j"><div class="rv-r"><b>Teads</b><span>New York, NY</span></div><div class="rv-r rv-t"><i>Account Manager</i><em>February 2016 – February 2019</em></div><ul><li>Managed 100+ advertiser accounts, optimizing targeting, bidding, and inventory to hit delivery, spend efficiency, and engagement KPIs.</li><li>Main client contact for campaign setup, troubleshooting, and optimization, supporting renewals across managed accounts.</li></ul></div>
-<h2>Portfolio Projects</h2>
-<div class="rv-j"><div class="rv-r"><span><b><a href="#" data-open="onboard">Data Onboarding Agent</a></b> | Python, Streamlit, Claude API, Google APIs</span><a href="https://data-on-boarding-agent.streamlit.app" target="_blank" rel="noopener">data-on-boarding-agent.streamlit.app</a></div><ul><li>Built an AI agent that maps CRM and CDP exports to a standard target schema, matching inconsistent field names and standardizing values like dates, emails, names, and states, then flags data quality issues and merges duplicates so a user can review the file before it's onboarded.</li><li>Added per-customer custom fields, where the agent suggests new fields for approval instead of dropping useful columns, plus country-aware phone number cleaning. Code at <a href="https://github.com/ericsheuh/data-onboarding-agent" target="_blank" rel="noopener">github.com/ericsheuh/data-onboarding-agent</a>.</li></ul></div>
-<div class="rv-j"><div class="rv-r"><span><b><a href="#" data-open="rfp">RFP Response Agent</a></b> | Python, Streamlit, Claude API, Google APIs</span><a href="https://rfp-response-agent.streamlit.app" target="_blank" rel="noopener">rfp-response-agent.streamlit.app</a></div><ul><li>Built an AI agent that drafts the first pass of a multi-tab RFP from a company's knowledge base and flags open and low-confidence questions for the team that owns each tab.</li><li>Connects to Google Drive so teams can fill an existing RFP sheet in place, share it with tab owners for review, or export to .xlsx. Code at <a href="https://github.com/ericsheuh/rfp-response-agent" target="_blank" rel="noopener">github.com/ericsheuh/rfp-response-agent</a>.</li></ul></div>
-<h2>Skills &amp; Tools</h2>
-<p class="rv-sk"><b>Technical &amp; Data:</b> SQL (Vertica, MySQL), REST APIs, JSON/XML, API Troubleshooting, Data Validation, Postman, DBeaver, Looker, Tableau<br>
-<b>Client-Facing:</b> Technical Onboarding, Integration Support, Product Demos, QBRs, Training Documentation<br>
-<b>Tools:</b> Jira, Confluence, ProductBoard, Figma, Pendo, Hotjar, Lucidchart, Notion, Salesforce, HubSpot, Zendesk<br>
-<b>AI:</b> ChatGPT, Claude, Cursor, Gemini, NotebookLM, Lovable</p>
-<h2>Honors &amp; Awards</h2>
-<div class="rv-j"><div class="rv-r"><b>Digiday Award Winner, Best Video Ad Tech Innovation (2020)</b></div><div class="rv-r rv-t"><i>Teads, Oracle Data Cloud, and ASICS</i></div><ul><li>Led onboarding and training for ASICS on Teads' new CPCV (cost per completed view) buying format, which let programmatic buyers pay against set vCPM and CPCV thresholds for videos up to 30 seconds. Worked closely with the ASICS team on adoption and campaign performance through the switch. ASICS adopted the format, and the campaign went on to win the 2020 Digiday award.</li></ul></div>
-<h2>Education</h2>
-<div class="rv-j"><div class="rv-r"><b>Rutgers, The State University of New Jersey</b><span>Newark, NJ</span></div><div class="rv-r rv-t"><i>Bachelor of Science, Marketing</i><em>Graduated Dec 2015</em></div></div>
+<h3>Professional experience</h3>
+<div class="job"><div class="yr">July 2021 to Jan 2026</div><div><b>Associate Product Manager, SSP &amp; Exchange</b><i>Nexxen, New York, NY</i><ul><li>Owned reporting, operational tooling, and workflow features on Nexxen's SSP and Exchange platforms, working with commercial, account management, and operations teams that support 100+ publisher and exchange partners. This work cut manual processing time by about 30% across billing, reporting, onboarding, and deal management.</li><li>Built Universal Media Lists, which let users create a media list once at the partner account level and apply it across deals instead of editing each deal by hand. Deals using it brought in $3M+ in media spend within 8 months of launch.</li><li>Led the integration of a third-party billing platform with the SSP, syncing account metadata and standardizing onboarding fields across all publishers. Billing validation went from a multi-day manual process to same day, with much less back and forth between Finance and Ops.</li><li>Rebuilt QPS monitoring for the SSP Operations team after sitting with them to see how they handled traffic spikes. Added visibility and caps at the publisher traffic source and region level, so Ops can find and cap the source of a spike without pulling in engineering.</li><li>Brought scheduled reporting into the platform, replacing a third-party tool that required manual setup by an internal team. Used reporting and API usage data to pick phase 1 report types, and moved all internal and external users onto the new feature.</li><li>Wrote PRDs, user stories, and acceptance criteria for 25+ reporting, automation, and self-serve features, cutting reporting turnaround time by 40%.</li><li>Planned quarterly and annual roadmaps based on customer impact, technical feasibility, and scale, and kept engineering, commercial, and ops aligned on what was shipping next.</li><li>Used Pendo, Hotjar, and customer feedback to find usability gaps and track feature adoption, which fed directly into prioritization.</li><li>Wrote go-to-market materials, release notes, and help center articles for commercial, account management, and ops teams for each launch.</li></ul></div></div>
+<div class="job"><div class="yr">March 2019 to July 2021</div><div><b>Global Strategy Manager, Enterprise Solutions</b><i>Teads, New York, NY</i><ul><li>Owned the first major agency holding company relationship on the buying platform, including global account setup, onboarding and training their trading team, and weekly office hours.</li><li>Trained strategic enterprise accounts and built custom workflows with them to get them fully using the platform, contributing to $17M+ in platform spend.</li><li>Spotted gaps in campaign performance reporting and worked with product and engineering to build BI dashboards, saving about 4 hours a week of manual reporting across 60+ enterprise accounts.</li><li>Ran A/B tests on targeting, bidding, and pacing, and turned the results into optimization recommendations that improved client KPIs.</li><li>Wrote the DSP knowledge base and training materials, which sped up onboarding and cut down on repeat support questions.</li><li>Put together QBRs and performance analyses with sales, ops, and product to support renewals and upsell conversations.</li></ul></div></div>
+<div class="job"><div class="yr">Feb 2016 to Feb 2019</div><div><b>Account Manager</b><i>Teads, New York, NY</i><ul><li>Managed 100+ advertiser accounts, optimizing targeting, bidding, and inventory to hit delivery, spend efficiency, and engagement KPIs.</li><li>Main client contact for campaign setup, troubleshooting, and optimization, supporting renewals across managed accounts.</li></ul></div></div>
+<h3>Portfolio projects</h3>
+<div class="job"><div class="yr">Python, Streamlit, Claude API, Google APIs</div><div><b><a href="#" data-open="onboard">Data Onboarding Agent</a></b><ul><li>Built an AI agent that maps CRM and CDP exports to a standard target schema, matching inconsistent field names and standardizing values like dates, emails, names, and states, then flags data quality issues and merges duplicates so a user can review the file before it's onboarded.</li><li>Added per-customer custom fields, where the agent suggests new fields for approval instead of dropping useful columns, plus country-aware phone number cleaning.</li></ul></div></div>
+<div class="job"><div class="yr">Python, Streamlit, Claude API, Google APIs</div><div><b><a href="#" data-open="rfp">RFP Response Agent</a></b><ul><li>Built an AI agent that drafts the first pass of a multi-tab RFP from a company's knowledge base and flags open and low-confidence questions for the team that owns each tab.</li><li>Connects to Google Drive so teams can fill an existing RFP sheet in place, share it with tab owners for review, or export to .xlsx.</li></ul></div></div>
+<div class="job"><div class="yr">Python, MCP, Claude API, Streamlit</div><div><b><a href="#" data-open="mcp">SSP Diagnostic Agent</a></b><ul><li>Built an MCP server with 13 tools and an AI agent that diagnoses why an SSP publisher's revenue changed, checking ads.txt and sellers.json, market-wide trends, the bid funnel, and the change log, then naming the cause, what it ruled out, and the fix.</li><li>Scored it against planted causes on a synthetic exchange: 15 of 15 correct with no false alarms. Tables and charts in answers are built from the data, not typed by the model.</li></ul></div></div>
+<h3>Skills and tools</h3>
+<table class="rs-sk">
+<tr><th>Technical and data</th><td>SQL (Vertica, MySQL), REST APIs, JSON/XML, API troubleshooting, data validation, Postman, DBeaver, Looker, Tableau</td></tr>
+<tr><th>Client-facing</th><td>Technical onboarding, integration support, product demos, QBRs, training documentation</td></tr>
+<tr><th>Tools</th><td>Jira, Confluence, ProductBoard, Figma, Pendo, Hotjar, Lucidchart, Notion, Salesforce, HubSpot, Zendesk</td></tr>
+<tr><th>AI</th><td>ChatGPT, Claude, Cursor, Gemini, NotebookLM, Lovable</td></tr>
+</table>
+<h3>Honors and awards</h3>
+<div class="job"><div class="yr">2020</div><div><b>Digiday Award Winner, Best Video Ad Tech Innovation</b><i>Teads, Oracle Data Cloud, and ASICS</i><ul><li>Led onboarding and training for ASICS on Teads' new CPCV (cost per completed view) buying format, which let programmatic buyers pay against set vCPM and CPCV thresholds for videos up to 30 seconds. Worked closely with the ASICS team on adoption and campaign performance through the switch. ASICS adopted the format, and the campaign went on to win the 2020 Digiday award.</li></ul></div></div>
+<h3>Education</h3>
+<div class="job"><div class="yr">Graduated Dec 2015</div><div><b>Bachelor of Science, Marketing</b><i>Rutgers, The State University of New Jersey, Newark, NJ</i></div></div>
 </div>`},
 {id:'about',label:'About Me',w:820,h:660,space:true,html:`
 <div class="ms">
@@ -325,7 +303,7 @@ const APPS=[
 <div class="ms-box"><div class="ms-bh">Eric's Details</div>
 <table class="ms-tbl">
 <tr><th>Here for</th><td>Networking</td></tr>
-<tr><th>Hometown</th><td>Edison, NJ</td></tr>
+<tr><th>Hometown</th><td>Jersey City, NJ</td></tr>
 <tr><th>Occupation</th><td>Product Manager</td></tr>
 </table></div>
 <div class="ms-box"><div class="ms-bh">Eric's Schools</div>
@@ -339,7 +317,7 @@ const APPS=[
 <div class="ms-blurb ms-blog">
 <p>Building an RFP Response Agent <a href="#" data-open="rfp">(view more)</a></p>
 <p>Building a Data Onboarding Agent <a href="#" data-open="onboard">(view more)</a></p>
-<p>Coming up: an MCP server <a href="#" data-open="mcp">(view more)</a></p>
+<p>Building an SSP Diagnostic Agent (MCP server) <a href="#" data-open="mcp">(view more)</a></p>
 <p class="ms-c">[<a href="#" data-open="github">View All Blog Entries</a>]</p>
 </div></div>
 <div class="ms-box"><div class="ms-bh2">Eric's Blurbs</div>
@@ -456,14 +434,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('#logoff').onclick=()=>{Object.keys(W).forEach(k=>{W[k].el.remove();W[k].tb.remove();delete W[k]});closeMenu()};
 $('#shut').onclick=()=>{closeMenu();open('about')};
 
-// Stop the browser's built-in image dragging (ghost copies of the wallpaper and icons).
-document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,svg,a'))e.preventDefault()});
-// Brand icons: put linkedin.png / github.png next to index.html and they replace the drawn icons.
-['linkedin','github'].forEach(k=>{const im=new Image();im.onload=()=>{IC[k]=`<img src="${k}.png" alt="">`;document.querySelectorAll(`[data-id="${k}"] svg`).forEach(x=>x.outerHTML=IC[k])};im.src=k+'.png'});
 // Wallpaper: put an image named wallpaper.jpg next to index.html and it replaces the drawn hills.
 const wp=new Image();
 wp.alt='';wp.id='wallimg';
-wp.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';wp.draggable=false;
+wp.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
 wp.onload=()=>$('#wall').after(wp);
 wp.src='wallpaper.jpg';
 
